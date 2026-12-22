@@ -1,0 +1,14 @@
+name: pr-gate
+# Pull requests are by invitation only, see AGENTS.md.
+# Only "opened": a maintainer can reopen a closed pull request to let it in.
+on:
+  pull_request:
+    types: [opened]
+permissions: {}
+jobs:
+  gate:
+    permissions:
+      pull-requests: write
+    uses: oposs/.github/.github/workflows/pr-gate.yml@gate-test
+    with:
+      guests: ''
